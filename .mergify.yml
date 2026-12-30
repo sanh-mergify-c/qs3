@@ -1,17 +1,14 @@
 merge_protections_settings:
-  auto_merge_conditions: true
+  auto_merge_conditions:
+    - head ~= ^mergify/bp/
 
 merge_protections:
-  - name: owner or approved
-    if:
-      - base = main
+  - name: ci
+    if: true
     success_conditions:
-      - or:
-          - author = sanhacks1
-          - "#approved-reviews-by >= 1"
+      - check-success = ci
 
 queue_rules:
   - name: default
-    merge_method: merge-batch
     merge_conditions:
       - check-success = ci
