@@ -1,11 +1,10 @@
-merge_protections:
-  - name: review
-    if:
-      - base = main
-    success_conditions:
-      - "#approved-reviews-by >= 1"
-
+merge_protections_settings:
+  auto_merge_conditions: true
 queue_rules:
   - name: default
     merge_conditions:
       - check-success = ci
+commands_restrictions:
+  queue:
+    conditions:
+      - base = main
