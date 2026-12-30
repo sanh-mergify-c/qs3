@@ -4,4 +4,4 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 240
+      - run: 'true'
